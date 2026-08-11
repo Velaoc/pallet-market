@@ -1,0 +1,60 @@
+{
+  "name": "Pallet Market",
+  "purpose": "Guest-first Pokémon card storefront selling real singles from the CC0 rarebox-data catalog with server-side market prices imported at build time, so the demo serves everything from Postgres with no request-time fetching.",
+  "actors": [
+    "Shopper (guest: browse, search, cart, checkout with email only, signed receipt link)",
+    "Staff (signed-in staff role: adjust card stock)"
+  ],
+  "entities": [
+    {
+      "name": "PokemonSet",
+      "relationships": ["has many cards"]
+    },
+    {
+      "name": "Card",
+      "relationships": ["belongs to set; has many cart items and order items; carries market_price_cents and stock"]
+    },
+    {
+      "name": "CartItem",
+      "relationships": ["belongs to cart and card"]
+    },
+    {
+      "name": "Order",
+      "relationships": ["has many order items; carries email, status, totals"]
+    },
+    {
+      "name": "OrderItem",
+      "relationships": ["belongs to order and card; snapshots name, set, price"]
+    },
+    {
+      "name": "User",
+      "relationships": ["staff role for stock admin"]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "Browse by set",
+      "description": "Shoppers browse imported sets and see each set's cards with market price and stock state"
+    },
+    {
+      "name": "Search cards",
+      "description": "Shoppers search card names across the catalog"
+    },
+    {
+      "name": "Guest checkout",
+      "description": "Add cards to cart, checkout with email only, pay through the app's local test simulator, receive a signed expiring receipt link"
+    },
+    {
+      "name": "Staff stock admin",
+      "description": "Staff adjust stock per card and see low/out-of-stock views"
+    }
+  ],
+  "modules": ["storefront"],
+  "integrations": [
+    {
+      "name": "rarebox-data (CC0, build-time catalog/prices import)",
+      "demo_adapter": false
+    }
+  ],
+  "seed_demo": "Import 4 sets from rarebox-data at build time: sv3pt5 (151), sv8 (Surging Sparks), me1 (Mega Evolution), base1 (Base Set), with real latest.json market prices; seed a few chase cards with zero stock to demonstrate out-of-stock states; staff demo account seeded."
+}
